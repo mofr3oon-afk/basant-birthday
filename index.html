@@ -209,6 +209,126 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .reveal-up.visible{opacity:1;transform:none}
 
+
+.memory-photo.full-fit{
+  position:relative;
+  height:390px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#100b12;
+}
+.memory-photo.full-fit::before{
+  content:"";
+  position:absolute;
+  inset:-18px;
+  background-image:var(--photo-bg);
+  background-size:cover;
+  background-position:center;
+  filter:blur(22px) brightness(.48);
+  transform:scale(1.1);
+}
+.memory-photo.full-fit::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,7,12,.06),rgba(10,7,12,.22));
+}
+.memory-photo.full-fit img{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  transform:none !important;
+}
+
+.hero-content .love-name{
+  margin:10px 0 6px;
+  font-size:clamp(22px,5vw,34px);
+  color:var(--rose2);
+  font-weight:800;
+  text-shadow:0 3px 24px rgba(0,0,0,.55);
+}
+.memory-photo img,
+.origin-img img,
+.gallery img{
+  animation:kenburns 12s ease-in-out infinite alternate;
+}
+@keyframes kenburns{
+  from{transform:scale(1.015)}
+  to{transform:scale(1.07)}
+}
+.memory-photo.full-fit img{
+  animation:none !important;
+}
+.live-time{
+  max-width:850px;
+  margin:14px auto 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.live-box{
+  padding:14px 8px;
+  border-radius:18px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  text-align:center;
+}
+.live-box strong{
+  display:block;
+  color:var(--rose2);
+  font-size:clamp(23px,6vw,34px);
+  margin-bottom:4px;
+}
+.live-box span{font-size:12px;color:var(--muted)}
+.birthday-glow{
+  animation:birthdayGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes birthdayGlow{
+  from{box-shadow:0 20px 70px rgba(0,0,0,.25),0 0 0 rgba(255,121,173,0)}
+  to{box-shadow:0 20px 70px rgba(0,0,0,.25),0 0 45px rgba(255,121,173,.16)}
+}
+.final-black{
+  min-height:82vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:80px 20px 120px;
+  background:
+    radial-gradient(circle at 50% 38%,rgba(255,121,173,.11),transparent 30%),
+    linear-gradient(180deg,rgba(11,7,16,.96),#000);
+  position:relative;
+  z-index:5;
+}
+.final-black h2{
+  font-size:clamp(42px,10vw,84px);
+  margin:0;
+  line-height:1.2;
+}
+.final-black p{
+  color:var(--muted);
+  font-size:20px;
+  line-height:2;
+  margin:18px auto 0;
+  max-width:700px;
+}
+.final-black .last-line{
+  margin-top:28px;
+  color:var(--gold);
+  font-size:25px;
+}
+@media(max-width:760px){
+  .live-time{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px){
+  .memory-photo.full-fit{height:430px}
+}
+
 @media(max-width:760px){
   .floating-nav{display:none}
   .hero{background-position:center 24%}
@@ -235,8 +355,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 <div class="noise"></div>
 <div class="hearts-layer" id="hearts"></div>
 
-<button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="الموسيقى">♫</button>
-<audio id="bgMusic" loop preload="auto" autoplay><source src="romantic_theme.wav" type="audio/wav"></audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="تشغيل او ايقاف الاغنية">♫</button>
+<audio id="bgMusic" loop preload="auto" autoplay><source src="habibty_malak.mp3" type="audio/mpeg"></audio>
 
 <nav class="floating-nav">
   <a href="#beginning">البداية</a>
@@ -249,6 +369,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   <div class="hero-content">
     <div class="kicker">A STORY WRITTEN FOR YOU</div>
     <div class="typed" id="heroTyped"></div>
+    <div class="love-name">لحبيبتي واحلي واحدة دخلت حياتي ❤️</div>
     <h1>كل سنة وانتي حبيبتي ❤️</h1>
     <p>الصفحة دي مش مجرد عيد ميلاد دي حتة صغيرة من كل حاجة حلوة حصلتلي معاكي من اول ما عرفتك لحد كل حاجة لسة جاية بينا ❤️</p>
     <a class="cta" href="#beginning" onclick="startExperience()">ابديي الحكاية ❤️</a>
@@ -273,6 +394,12 @@ button,a{-webkit-tap-highlight-color:transparent}
   <div class="stats">
     <div class="stat"><strong id="daysTogether">0</strong><span>يوم من اول ما عرفتك</span></div>
     <div class="stat"><strong>5+</strong><span>محطات كبيرة ولسه الجاي اكتر</span></div>
+  </div>
+  <div class="live-time">
+    <div class="live-box"><strong id="liveDays">0</strong><span>يوم</span></div>
+    <div class="live-box"><strong id="liveHours">0</strong><span>ساعة</span></div>
+    <div class="live-box"><strong id="liveMinutes">0</strong><span>دقيقة</span></div>
+    <div class="live-box"><strong id="liveSeconds">0</strong><span>ثانية</span></div>
   </div>
 </section>
 
@@ -299,7 +426,7 @@ button,a{-webkit-tap-highlight-color:transparent}
     <article class="memory">
       <span class="dot"></span>
       <div class="memory-card">
-        <div class="memory-photo"><img src="first_date.jpg" alt="اول خروجة لينا"></div>
+        <div class="memory-photo full-fit" style="--photo-bg:url('first_date.jpg')"><img src="first_date.jpg" alt="اول خروجة لينا"></div>
         <div class="memory-copy">
           <span class="date">23 / 11 / 2023</span>
           <h3>اول خروجة لينا ❤️</h3>
@@ -311,7 +438,7 @@ button,a{-webkit-tap-highlight-color:transparent}
     <article class="memory">
       <span class="dot"></span>
       <div class="memory-card">
-        <div class="memory-photo"><img src="fatha.jpg" alt="قراية الفاتحة"></div>
+        <div class="memory-photo full-fit" style="--photo-bg:url('fatha.jpg')"><img src="fatha.jpg" alt="قراية الفاتحة"></div>
         <div class="memory-copy">
           <span class="date">22 / 11 / 2024</span>
           <h3>يوم قراية الفاتحة 🤲🏻🤍</h3>
@@ -383,7 +510,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </section>
 
 <section class="section" id="birthday">
-  <div class="birthday">
+  <div class="birthday birthday-glow">
     <div class="birthday-photo"></div>
     <div class="birthday-copy">
       <div class="chapter-tag">Today · Your Birthday</div>
@@ -432,6 +559,19 @@ button,a{-webkit-tap-highlight-color:transparent}
     <div class="forever">من اول صورة لحد باقي العمر سوا ❤️</div>
     <div style="margin-top:18px;opacity:.65">يتبع ❤️</div>
 <button class="restart-btn" onclick="restartStory()">لسة فاكرة البداية ❤️</button>
+  </div>
+</section>
+
+<section class="final-black">
+  <div>
+    <div class="chapter-tag">ONE LAST THING</div>
+    <h2>كل اللي فات كان بداية بس ❤️</h2>
+    <p>
+      ولسة قدامنا حاجات كتير نعيشها سوا
+      وذكريات اكتر بكتير من كل الصور اللي في الصفحة دي
+    </p>
+    <div class="last-line">وانا اختياري كل مرة هيبقي انتي ❤️</div>
+    <button class="restart-btn" onclick="restartStory()">لسة فاكرة البداية ❤️</button>
   </div>
 </section>
 
@@ -560,6 +700,43 @@ document.addEventListener("click",()=>{
   const a=document.getElementById("bgMusic")
   if(a && a.paused)fadeInMusic()
 },{once:true})
+
+
+function updateLoveClock(){
+  const start=new Date("2022-08-18T00:00:00");
+  const now=new Date();
+  let diff=Math.max(0,now-start);
+  const days=Math.floor(diff/86400000);
+  diff-=days*86400000;
+  const hours=Math.floor(diff/3600000);
+  diff-=hours*3600000;
+  const minutes=Math.floor(diff/60000);
+  diff-=minutes*60000;
+  const seconds=Math.floor(diff/1000);
+  const d=document.getElementById("liveDays");
+  if(d){
+    d.textContent=days.toLocaleString("ar-EG");
+    document.getElementById("liveHours").textContent=hours.toLocaleString("ar-EG");
+    document.getElementById("liveMinutes").textContent=minutes.toLocaleString("ar-EG");
+    document.getElementById("liveSeconds").textContent=seconds.toLocaleString("ar-EG");
+  }
+}
+setInterval(updateLoveClock,1000);
+updateLoveClock();
+
+let birthdayBurstDone=false;
+const birthdaySection=document.getElementById("birthday");
+if(birthdaySection){
+  const birthdayObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting && !birthdayBurstDone){
+        birthdayBurstDone=true;
+        heartsBurst(42);
+      }
+    })
+  },{threshold:.45});
+  birthdayObserver.observe(birthdaySection);
+}
 
 </script>
 </body>

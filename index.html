@@ -171,6 +171,44 @@ button,a{-webkit-tap-highlight-color:transparent}
   font-size:30px;
 }
 
+
+.section::before{
+  content:"";
+  position:absolute;
+  top:0;left:50%;
+  width:min(320px,55vw);
+  height:1px;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+}
+.waiting{
+  max-width:900px;
+  margin:auto;
+  padding:46px 26px;
+  border-radius:30px;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 0,rgba(255,121,173,.16),transparent 45%),
+    rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  box-shadow:0 20px 60px rgba(0,0,0,.22);
+}
+.waiting .icon{font-size:58px;margin-bottom:12px}
+.waiting h2{font-size:clamp(34px,7vw,54px);margin:5px 0 15px}
+.waiting p{max-width:700px;margin:auto;color:var(--muted);font-size:18px;line-height:2}
+.restart-btn{
+  margin-top:28px;border:1px solid rgba(255,255,255,.16);border-radius:999px;
+  padding:14px 21px;color:white;background:rgba(255,255,255,.07);
+  font-size:16px;cursor:pointer;backdrop-filter:blur(10px)
+}
+.restart-btn:hover{background:rgba(255,255,255,.11)}
+.reveal-up{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .85s ease,transform .85s ease;
+}
+.reveal-up.visible{opacity:1;transform:none}
+
 @media(max-width:760px){
   .floating-nav{display:none}
   .hero{background-position:center 24%}
@@ -198,7 +236,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <div class="hearts-layer" id="hearts"></div>
 
 <button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="الموسيقى">♫</button>
-<audio id="bgMusic" loop></audio>
+<audio id="bgMusic" loop preload="auto" autoplay><source src="romantic_theme.wav" type="audio/wav"></audio>
 
 <nav class="floating-nav">
   <a href="#beginning">البداية</a>
@@ -212,37 +250,37 @@ button,a{-webkit-tap-highlight-color:transparent}
     <div class="kicker">A STORY WRITTEN FOR YOU</div>
     <div class="typed" id="heroTyped"></div>
     <h1>كل سنة وانتي حبيبتي ❤️</h1>
-    <p>الصفحة دي مش مجرد عيد ميلاد… دي رحلة صغيرة في أجمل أيام عشتها معاكي، من قبل ما أعرفك لحد الحلم اللي لسه مستنينا.</p>
-    <a class="cta" href="#beginning" onclick="startExperience()">ابدئي الحكاية ✨</a>
-    <div class="scrollhint">اسحبي لتحت ↓</div>
+    <p>الصفحة دي مش مجرد عيد ميلاد دي حتة صغيرة من كل حاجة حلوة حصلتلي معاكي من اول ما عرفتك لحد كل حاجة لسة جاية بينا ❤️</p>
+    <a class="cta" href="#beginning" onclick="startExperience()">ابديي الحكاية ❤️</a>
+    <div class="scrollhint">انزلي لتحت واحدة واحدة ❤️</div>
   </div>
 </header>
 
 <section class="section" id="beginning">
   <div class="chapter">
     <div class="chapter-tag">Chapter One · Before Us</div>
-    <h2>قبل ما أعرفك… كان القمر لسه صغير ❤️</h2>
+    <h2>قبل ما اعرفك كان القمر لسة صغير ❤️</h2>
   </div>
   <div class="origin">
     <div class="origin-img"><img src="little_her.jpg" alt="وهي صغيرة"></div>
     <div class="origin-copy">
       <span class="pill">في يوم زي النهاردة 🎂</span>
-      <h3>اتولدت البنت اللي هتغيّر حياتي بعد سنين</h3>
-      <p>وقتها مكنتش أعرف إن البنت الصغيرة دي هتكبر، وتبقى أجمل بنت في عيني، وأحن قلب، وأقرب إنسانة ليا… وإن في يوم هبقى بكتب لها صفحة كاملة عشان أقولها كل سنة وانتي طيبة.</p>
+      <h3>اتولدت البنت اللي هتغير حياتي بعد سنين</h3>
+      <p>وقتها مكنتش اعرف ان البنت الصغيرة دي هتكبر وتبقي احلي بنت في عيني واقرب حد ليا وان في يوم هقعد اعملها الصفحة دي كلها عشان افرحها واقولها كل سنة وانتي طيبة يا احلي حاجة في حياتي</p>
     </div>
   </div>
 
   <div class="stats">
-    <div class="stat"><strong id="daysTogether">0</strong><span>يوم من أول ما عرفتك</span></div>
-    <div class="stat"><strong>5+</strong><span>محطات كبيرة ولسه الجاي أكتر</span></div>
+    <div class="stat"><strong id="daysTogether">0</strong><span>يوم من اول ما عرفتك</span></div>
+    <div class="stat"><strong>5+</strong><span>محطات كبيرة ولسه الجاي اكتر</span></div>
   </div>
 </section>
 
 <section class="section" id="story">
   <div class="chapter">
     <div class="chapter-tag">Chapter Two · Our Story</div>
-    <h2>ومن هنا… بدأت حكايتنا ❤️</h2>
-    <p>مش مجرد تواريخ. كل محطة هنا كانت خطوة خلتني أتأكد أكتر إن أجمل حاجة في حياتي هي إنك فيها.</p>
+    <h2>ومن هنا بدات حكايتنا ❤️</h2>
+    <p>مش مجرد تواريخ كل يوم من دول انا فاكره كويس وكل خطوة فيهم كانت بتخليني اتاكد اكتر اني عايز اكمل كل اللي جاي معاكي</p>
   </div>
 
   <div class="timeline">
@@ -252,8 +290,8 @@ button,a{-webkit-tap-highlight-color:transparent}
       <div class="memory-card">
         <div class="memory-copy">
           <span class="date">18 / 8 / 2022</span>
-          <h3>أول مرة عرفتك ❤️</h3>
-          <p>اليوم اللي دخلتي فيه اللايف عندي لأول مرة… ومش عارف ليه من وسط كل الناس شدّيتي انتباهي ليكي. وقتها مكنش عندنا صورة ولا ذكرى متصورة، بس كان فيه بداية لحكاية مكنتش أعرف إنها هتبقى أهم حكاية في حياتي.</p>
+          <h3>اول مرة عرفتك ❤️</h3>
+          <p>اليوم اللي دخلتي فيه اللايف عندي اول مرة يوم 18 8 2022 ومن وسط كل الناس شدتي انتباهي ليكي ومش عارف ليه من اليوم ده ابتديت اخد بالي منك واحدة واحدة ومكنتش اعرف ان البنت اللي دخلت اللايف دي هتبقي اهم حد في حياتي ❤️</p>
         </div>
       </div>
     </article>
@@ -261,11 +299,11 @@ button,a{-webkit-tap-highlight-color:transparent}
     <article class="memory">
       <span class="dot"></span>
       <div class="memory-card">
-        <div class="memory-photo"><img src="first_date.jpg" alt="أول خروجة لينا"></div>
+        <div class="memory-photo"><img src="first_date.jpg" alt="اول خروجة لينا"></div>
         <div class="memory-copy">
           <span class="date">23 / 11 / 2023</span>
-          <h3>أول خروجة لينا ❤️</h3>
-          <p>أول مرة أشوف القمر على الحقيقة… بعد ما بدأت حكايتنا من ورا شاشة، جه اليوم اللي شوفتك فيه قدامي لأول مرة، واللحظة دي فضلت من أجمل الذكريات اللي عمري ما هنساها.</p>
+          <h3>اول خروجة لينا ❤️</h3>
+          <p>اول مرة اشوف القمر على الحقيقة بعد ما بدات حكايتنا من ورا شاشة جه اليوم اللي شوفتك فيه قدامي لاول مرة واللحظة دي فضلت من اجمل الذكريات اللي عمري ما هنساها.</p>
         </div>
       </div>
     </article>
@@ -277,7 +315,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="memory-copy">
           <span class="date">22 / 11 / 2024</span>
           <h3>يوم قراية الفاتحة 🤲🏻🤍</h3>
-          <p>اليوم اللي حسيت فيه إن الحكاية بقت بجد، وإن ربنا بيكتبنا لبعض، وإن الحلم اللي في قلبي بقى أقرب.</p>
+          <p>اليوم اللي حسيت فيه ان الموضوع بقا بجد واننا بنقرب خطوة كبيرة من بعض واليوم ده كان من احلي الايام عندي</p>
         </div>
       </div>
     </article>
@@ -289,7 +327,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="memory-copy">
           <span class="date">29 / 11 / 2024</span>
           <h3>يوم الشبكة ✨💍</h3>
-          <p>اليوم اللي اخترنا فيه شبكتنا سوا… وكل تفصيلة فيه كانت بتحسسني إننا بنقرب خطوة جديدة من حياتنا اللي بنحلم بيها.</p>
+          <p>اليوم اللي نزلنا فيه نجيب الشبكة سوا وكنت مبسوط وانا شايف خطوة جديدة من حلمنا بتتحقق قدامي</p>
         </div>
       </div>
     </article>
@@ -301,7 +339,7 @@ button,a{-webkit-tap-highlight-color:transparent}
         <div class="memory-copy">
           <span class="date">3 / 1 / 2025</span>
           <h3>يوم خطوبتنا 💍</h3>
-          <p>من أسعد أيام عمري… اليوم اللي شفت فيه فرحتنا قدامي بعيني واتأكدت إن كل خطوة جاية نفسي أخدها وإيدك في إيدي.</p>
+          <p>من اسعد ايام عمري اليوم اللي شوفت فيه فرحتنا قدامي واتاكدت اني عايز كل خطوة جاية في حياتي وانتي معايا ❤️</p>
         </div>
       </div>
     </article>
@@ -311,21 +349,21 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section class="section">
   <div class="chapter">
     <div class="chapter-tag">Little Things</div>
-    <h2>حاجات صغيرة… بحبها فيكي جدًا</h2>
-    <p>دوسي على كل كارت ❤️</p>
+    <h2>حاجات صغيرة بحبها فيكي جدا</h2>
+    <p>دوسي علي كل واحدة ❤️</p>
   </div>
   <div class="love-grid">
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-inner">
       <div class="face front">😊<span>ضحكتك</span></div>
-      <div class="face back">ضحكتك من الحاجات اللي بتغيّر يومي كله، حتى لو كنت مضغوط.</div>
+      <div class="face back">ضحكتك ممكن تغير يومي كله حتي لو كنت متعصب او مضغوط</div>
     </div></div>
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-inner">
       <div class="face front">🤍<span>قلبك</span></div>
-      <div class="face back">أكتر حاجة مطمناني إن قلبي اختار إنسانة قلبها أبيض وحنين.</div>
+      <div class="face back">اكتر حاجة مطمناني ان قلبي اختار واحدة قلبها طيب وحنين</div>
     </div></div>
     <div class="flip" onclick="this.classList.toggle('on')"><div class="flip-inner">
       <div class="face front">✨<span>وجودك</span></div>
-      <div class="face back">وجودك خلّى حاجات كتير عادية في حياتي تبقى ليها معنى.</div>
+      <div class="face back">وجودك في حياتي خلي حاجات كتير عادية تبقي احلي بكتير</div>
     </div></div>
   </div>
 </section>
@@ -333,11 +371,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section class="section">
   <div class="chapter">
     <div class="chapter-tag">Our Gallery</div>
-    <h2>صور… بس بالنسبالي عمر كامل 📸</h2>
+    <h2>صور بس بالنسبالي كل صورة فيهم وراها حكاية ❤️</h2>
   </div>
   <div class="gallery">
     <button onclick="openPhoto('engagement.jpg')"><img src="engagement.jpg" alt="الخطوبة"></button>
-    <button onclick="openPhoto('first_date.jpg')"><img src="first_date.jpg" alt="أول خروجة"></button>
+    <button onclick="openPhoto('first_date.jpg')"><img src="first_date.jpg" alt="اول خروجة"></button>
     <button onclick="openPhoto('fatha.jpg')"><img src="fatha.jpg" alt="قراية الفاتحة"></button>
     <button onclick="openPhoto('shabka.jpg')"><img src="shabka.jpg" alt="الشبكة"></button>
     <button onclick="openPhoto('little_her.jpg')"><img src="little_her.jpg" alt="وهي صغيرة"></button>
@@ -349,12 +387,12 @@ button,a{-webkit-tap-highlight-color:transparent}
     <div class="birthday-photo"></div>
     <div class="birthday-copy">
       <div class="chapter-tag">Today · Your Birthday</div>
-      <h2>وعيد ميلادك النهاردة… 🎂❤️</h2>
-      <p>مش مجرد يوم عادي بالنسبة لي. ده اليوم اللي اتولدت فيه أجمل بنت دخلت حياتي، وأطيب قلب، وأحن روح. كل سنة وانتي حبيبتي وصاحبتي وأجمل أقداري، وكل سنة وأنا محظوظ إنك معايا.</p>
-      <button class="gift-btn" onclick="openGift()">افتحي المفاجأة 🎁</button>
+      <h2>وعيد ميلادك النهاردة 🎂❤️</h2>
+      <p>النهاردة مش يوم عادي بالنسبالي عشان ده اليوم اللي اتولدت فيه البنت اللي بقت اهم حد في حياتي كل سنة وانتي حبيبتي وصاحبتي وكل سنة وانتي معايا ومبسوطة وانا جنبك ❤️</p>
+      <button class="gift-btn" onclick="openGift()">دوسي هنا 🎁</button>
       <div class="gift-reveal" id="giftReveal">
-        كل سنة وانتي أجمل صدفة، وأحلى اختيار، وأقرب حد لقلبي.<br>
-        ونفسي عيد ميلادك الجاي واللي بعده واللي بعده… أفضل دايمًا أول واحد يشوف ضحكتك فيه ❤️
+        كل سنة وانتي احلي حاجة حصلتلي واحلي اختيار عملته في حياتي<br>
+        ونفسي كل عيد ميلاد جاي ابقي معاكي واشوف ضحكتك قدامي ❤️
       </div>
     </div>
   </div>
@@ -363,21 +401,37 @@ button,a{-webkit-tap-highlight-color:transparent}
 <section class="section">
   <div class="chapter">
     <div class="chapter-tag">A Letter From My Heart</div>
-    <h2>وفي حاجة أخيرة عايز أقولها ليكي…</h2>
+    <h2>وفي حاجة اخيرة عايز اقولها ليكي ❤️</h2>
   </div>
   <div class="letter">
-    <div class="letter-text" id="letterText">دوسي على الزرار… ❤️</div>
-    <button class="gift-btn" onclick="typeLetter()">اقري رسالتي</button>
+    <div class="letter-text" id="letterText">دوسي علي الزرار ❤️</div>
+    <button class="gift-btn" onclick="typeLetter()">اقري دي ❤️</button>
+  </div>
+</section>
+
+
+<section class="section reveal-up" id="waiting">
+  <div class="waiting">
+    <div class="icon">🏠❤️</div>
+    <div class="chapter-tag">The Day I Am Waiting For</div>
+    <h2>احلي حاجة لسة مستنيها</h2>
+    <p>
+      يوم ما نصحي ونبقي في بيت واحد
+      ويبقي كل اللي كنا بنتكلم عنه ونحلم بيه بقا حياتنا فعلا
+      اليوم ده بالنسبالي مش نهاية الحكاية
+      ده بداية احلي جزء فيها
+    </p>
   </div>
 </section>
 
 <section class="future" id="future">
   <div>
     <div class="chapter-tag">Chapter Three · What's Next</div>
-    <h2>والأجمل لسه جاي… 👰🏻‍♀️🤍🤵🏻</h2>
-    <p>الحكاية لسه مخلصتش. لسه باقي أجمل فصل فيها… يوم ما تبقي مراتي، ونبدأ العمر اللي نفسي أعيشه كله معاكي.</p>
-    <div class="forever">من أول صورة… لحد باقي العمر سوا ❤️</div>
-    <div style="margin-top:18px;opacity:.65">يتبع…</div>
+    <h2>والاحلي لسة جاي 👰🏻‍♀️🤍🤵🏻</h2>
+    <p>الحكاية لسة مخلصتش ولسة باقي احلي يوم مستنيه يوم ما تبقي مراتي ونبدا حياتنا وبيتنا سوا ❤️</p>
+    <div class="forever">من اول صورة لحد باقي العمر سوا ❤️</div>
+    <div style="margin-top:18px;opacity:.65">يتبع ❤️</div>
+<button class="restart-btn" onclick="restartStory()">لسة فاكرة البداية ❤️</button>
   </div>
 </section>
 
@@ -387,7 +441,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 </div>
 
 <script>
-const heroText="كل الحكايات الحلوة ليها بداية… وحكايتي بدأت بيكي.";
+const heroText="كل الحكايات الحلوة ليها بداية وحكايتي بدات بيكي ❤️";
 let h=0;
 (function typeHero(){
   const el=document.getElementById("heroTyped");
@@ -436,31 +490,77 @@ function openGift(){
   document.getElementById("giftReveal").classList.add("show");
   heartsBurst(30);
 }
-function startExperience(){heartsBurst(14)}
+function startExperience(){
+  heartsBurst(14)
+  const a=document.getElementById("bgMusic")
+  if(a && a.paused)fadeInMusic()
+}
 
 let letterStarted=false;
 function typeLetter(){
   if(letterStarted)return; letterStarted=true;
-  const text=`يمكن عملتلك الصفحة دي عشان عيد ميلادك،
-بس الحقيقة إن كل جزء فيها هو حتة من عمري معاكي.
+  const text=`انا عملتلك الصفحة دي عشان عيد ميلادك
+بس الحقيقة ان كل جزء فيها هو حتة من عمري معاكي
 
-من أول يوم عرفتك فيه، لأول خروجة، لقراية الفاتحة، للشبكة، لخطوبتنا…
-كل خطوة كانت بتأكدلي إني اخترت صح.
+من اول يوم دخلتي فيه اللايف عندي
+لاول خروجة لينا
+لقراية الفاتحة
+للشبكة
+لحد يوم خطوبتنا
 
-كل سنة وانتي حبيبتي، وصاحبتي، وأجمل حاجة حصلتلي.
-ويا رب كل عيد ميلاد جاي نكون أقرب لحلمنا أكتر…
-لحد ما نفتكر الصفحة دي وإحنا في بيتنا ونقول:
+كل خطوة فيهم انا فاكرها كويس
+وكل خطوة كانت بتخليني اتاكد اكتر اني اخترت صح
 
-دي كانت مجرد البداية. ❤️`;
+كل سنة وانتي حبيبتي وصاحبتي واحلي حاجة حصلتلي
+ويا رب كل عيد ميلاد جاي نكون فيه مع بعض واقرب لبعض اكتر
+
+ولما نيجي بعد سنين نفتكر الصفحة دي واحنا في بيتنا
+نضحك ونقول
+
+دي كانت مجرد البداية ❤️`;
   const el=document.getElementById("letterText");el.textContent="";
   let i=0;const t=setInterval(()=>{el.textContent+=text[i++]||"";if(i>=text.length){clearInterval(t);heartsBurst(18)}},27);
 }
 
+function fadeInMusic(){
+  const a=document.getElementById("bgMusic");
+  if(!a)return;
+  a.volume=0;
+  const p=a.play();
+  if(p && p.catch)p.catch(()=>{});
+  let v=0;
+  const f=setInterval(()=>{
+    v=Math.min(.42,v+.025);
+    a.volume=v;
+    if(v>=.42)clearInterval(f);
+  },100);
+}
 function toggleMusic(){
   const a=document.getElementById("bgMusic"),b=document.getElementById("musicBtn");
-  if(!a.getAttribute("src")){b.textContent="♡";return}
-  if(a.paused){a.play();b.textContent="♫"}else{a.pause();b.textContent="♪"}
+  if(a.paused){
+    a.play().then(()=>{b.textContent="♫"}).catch(()=>{b.textContent="♡"});
+  }else{
+    a.pause();b.textContent="♪";
+  }
 }
+
+function restartStory(){
+  heartsBurst(24)
+  window.scrollTo({top:0,behavior:"smooth"})
+}
+const revealObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})
+},{threshold:.15})
+document.querySelectorAll(".reveal-up").forEach(x=>revealObs.observe(x))
+
+window.addEventListener("load",()=>{
+  setTimeout(()=>fadeInMusic(),350)
+})
+document.addEventListener("click",()=>{
+  const a=document.getElementById("bgMusic")
+  if(a && a.paused)fadeInMusic()
+},{once:true})
+
 </script>
 </body>
 </html>

@@ -57,6 +57,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero .typed{min-height:36px;color:var(--gold);font-size:clamp(18px,4vw,25px);margin-bottom:15px}
 .hero p{color:#f2e6ed;font-size:clamp(17px,4vw,22px);line-height:1.9;margin:0 auto 25px;max-width:650px}
 .cta{
+  border:0; cursor:pointer;
   display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;
   color:#2d101e;text-decoration:none;font-weight:800;background:linear-gradient(135deg,var(--rose2),var(--gold));
   box-shadow:0 12px 34px rgba(255,121,173,.28)
@@ -321,6 +322,23 @@ button,a{-webkit-tap-highlight-color:transparent}
   color:var(--gold);
   font-size:25px;
 }
+
+.story-content.hidden{
+  display:none;
+}
+.story-content.revealed{
+  display:block;
+  animation:storyReveal .9s ease both;
+}
+@keyframes storyReveal{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:none}
+}
+.hero.story-started{
+  min-height:78svh;
+  transition:min-height .8s ease;
+}
+
 @media(max-width:760px){
   .live-time{grid-template-columns:repeat(2,1fr)}
 }
@@ -356,7 +374,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 <div class="hearts-layer" id="hearts"></div>
 
 <button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="تشغيل او ايقاف الاغنية">♫</button>
-<audio id="bgMusic" loop preload="auto" autoplay><source src="habibty_malak.mp3" type="audio/mpeg"></audio>
+<audio id="bgMusic" loop preload="auto"><source src="habibty_malak.mp3" type="audio/mpeg"></audio>
 
 <nav class="floating-nav">
   <a href="#beginning">البداية</a>
@@ -376,6 +394,8 @@ button,a{-webkit-tap-highlight-color:transparent}
     <div class="scrollhint">انزلي لتحت واحدة واحدة ❤️</div>
   </div>
 </header>
+<main id="storyContent" class="story-content hidden">
+
 
 <section class="section" id="beginning">
   <div class="chapter">
@@ -575,6 +595,8 @@ button,a{-webkit-tap-highlight-color:transparent}
   </div>
 </section>
 
+
+</main>
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closePhoto()">
   <button class="close" onclick="closePhoto()">×</button>
   <img id="lightboxImg" alt="ذكرى">
@@ -642,9 +664,32 @@ function openGift(){
   heartsBurst(30);
 }
 function startExperience(){
-  heartsBurst(14)
+  const content=document.getElementById("storyContent")
+  const hero=document.querySelector(".hero")
+  const btn=document.getElementById("startBtn")
+
+  if(content){
+    content.classList.remove("hidden")
+    content.classList.add("revealed")
+  }
+  if(hero) hero.classList.add("story-started")
+  if(btn){
+    btn.disabled=true
+    btn.textContent="الحكاية بدات ❤️"
+  }
+
+  heartsBurst(18)
+
   const a=document.getElementById("bgMusic")
-  if(a && a.paused)fadeInMusic()
+  if(a){
+    a.volume=.55
+    a.play().catch(()=>{})
+  }
+
+  setTimeout(()=>{
+    const first=document.getElementById("beginning")
+    if(first) first.scrollIntoView({behavior:"smooth",block:"start"})
+  },450)
 }
 
 let letterStarted=false;
@@ -698,13 +743,6 @@ const revealObs=new IntersectionObserver(es=>{
 },{threshold:.15})
 document.querySelectorAll(".reveal-up").forEach(x=>revealObs.observe(x))
 
-window.addEventListener("load",()=>{
-  setTimeout(()=>fadeInMusic(),350)
-})
-document.addEventListener("click",()=>{
-  const a=document.getElementById("bgMusic")
-  if(a && a.paused)fadeInMusic()
-},{once:true})
 
 
 function updateLoveClock(){

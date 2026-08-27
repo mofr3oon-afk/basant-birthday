@@ -339,6 +339,89 @@ button,a{-webkit-tap-highlight-color:transparent}
   transition:min-height .8s ease;
 }
 
+
+.secret-heart{
+  margin-top:28px;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.055);
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+  opacity:.8;
+  transition:.3s ease;
+}
+.secret-heart:active{transform:scale(.92)}
+.secret-overlay{
+  position:fixed;
+  inset:0;
+  z-index:130;
+  display:none;
+  place-items:center;
+  padding:24px;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(255,121,173,.17),transparent 30%),
+    rgba(0,0,0,.94);
+  backdrop-filter:blur(9px);
+}
+.secret-overlay.open{display:grid;animation:secretIn .7s ease both}
+@keyframes secretIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+.secret-box{
+  width:min(760px,92vw);
+  text-align:center;
+  padding:34px 24px;
+}
+.secret-box .small{
+  color:var(--rose2);
+  font-size:13px;
+  letter-spacing:1.6px;
+  margin-bottom:12px;
+}
+.secret-box h2{
+  font-size:clamp(34px,8vw,60px);
+  line-height:1.35;
+  margin:0 0 18px;
+}
+.secret-box p{
+  color:var(--muted);
+  font-size:20px;
+  line-height:2.05;
+  margin:0 auto;
+  max-width:650px;
+}
+.secret-close{
+  margin-top:25px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  padding:13px 19px;
+  background:rgba(255,255,255,.07);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+.cinema-lines{
+  margin-top:28px;
+  display:grid;
+  gap:10px;
+}
+.cinema-lines div{
+  opacity:0;
+  transform:translateY(10px);
+  animation:cinemaLine .7s ease forwards;
+}
+.cinema-lines div:nth-child(1){animation-delay:.15s}
+.cinema-lines div:nth-child(2){animation-delay:.55s}
+.cinema-lines div:nth-child(3){animation-delay:.95s}
+.cinema-lines div:nth-child(4){animation-delay:1.35s}
+@keyframes cinemaLine{
+  to{opacity:1;transform:none}
+}
+
 @media(max-width:760px){
   .live-time{grid-template-columns:repeat(2,1fr)}
 }
@@ -577,26 +660,43 @@ button,a{-webkit-tap-highlight-color:transparent}
     <h2>والاحلي لسة جاي 👰🏻‍♀️🤍🤵🏻</h2>
     <p>الحكاية لسة مخلصتش ولسة باقي احلي يوم مستنيه يوم ما تبقي مراتي ونبدا حياتنا وبيتنا سوا ❤️</p>
     <div class="forever">من اول صورة لحد باقي العمر سوا ❤️</div>
-    <div style="margin-top:18px;opacity:.65">يتبع ❤️</div>
-<button class="restart-btn" onclick="restartStory()">لسة فاكرة البداية ❤️</button>
+    <button class="restart-btn" onclick="restartStory()">لسة فاكرة البداية ❤️</button>
   </div>
 </section>
+
 
 <section class="final-black">
   <div>
     <div class="chapter-tag">ONE LAST THING</div>
-    <h2>كل اللي فات كان بداية بس ❤️</h2>
-    <p>
-      ولسة قدامنا حاجات كتير نعيشها سوا
-      وذكريات اكتر بكتير من كل الصور اللي في الصفحة دي
-    </p>
-    <div class="last-line">وانا اختياري كل مرة هيبقي انتي ❤️</div>
+    <div class="cinema-lines">
+      <div style="font-size:18px;color:var(--rose2)">18 8 2022</div>
+      <div style="font-size:clamp(30px,7vw,48px);font-weight:800">دخلتي اللايف</div>
+      <div style="font-size:clamp(28px,6vw,44px);font-weight:800">ومن اليوم ده كل حاجة اتغيرت</div>
+      <div style="font-size:clamp(34px,8vw,58px);font-weight:900;color:var(--gold)">والباقي لسة هنعيشه سوا ❤️</div>
+    </div>
+    <button class="secret-heart" id="secretHeart" onclick="secretTap()" aria-label="قلب">❤️</button>
     <button class="restart-btn" onclick="restartStory()">لسة فاكرة البداية ❤️</button>
   </div>
 </section>
 
 
 </main>
+
+<div class="secret-overlay" id="secretOverlay">
+  <div class="secret-box">
+    <div class="small">حاجة بيني وبينك ❤️</div>
+    <h2>لو رجع بيا الوقت هختارك انتي تاني</h2>
+    <p>
+      لو وصلتي لحد هنا ف انا عايزك تعرفي حاجة
+      انا مش بحبك عشان كل اللي فات بس
+      انا بحبك عشان كل اللي جاي نفسي اعيشه معاكي
+      ولو رجع بيا الوقت من اول 18 8 2022
+      هختارك انتي تاني كل مرة ❤️
+    </p>
+    <button class="secret-close" onclick="closeSecret()">اقفلي دي وخليها بينا ❤️</button>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closePhoto()">
   <button class="close" onclick="closePhoto()">×</button>
   <img id="lightboxImg" alt="ذكرى">
@@ -779,6 +879,23 @@ if(birthdaySection){
     })
   },{threshold:.45});
   birthdayObserver.observe(birthdaySection);
+}
+
+
+let secretCount=0
+let secretTimer=null
+function secretTap(){
+  secretCount++
+  clearTimeout(secretTimer)
+  secretTimer=setTimeout(()=>secretCount=0,1600)
+  if(secretCount>=3){
+    secretCount=0
+    document.getElementById("secretOverlay").classList.add("open")
+    heartsBurst(20)
+  }
+}
+function closeSecret(){
+  document.getElementById("secretOverlay").classList.remove("open")
 }
 
 </script>

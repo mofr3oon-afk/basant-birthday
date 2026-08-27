@@ -42,7 +42,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .hero{
   min-height:100svh; position:relative; display:grid; place-items:end center; overflow:hidden;
-  background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(11,7,16,.3) 42%,rgba(11,7,16,.95) 95%),url('engagement.jpg') center 26%/cover no-repeat;
+  background:linear-gradient(180deg,rgba(0,0,0,.10),rgba(11,7,16,.25) 42%,rgba(11,7,16,.94) 95%),url('hero_photo.jpg') center 24%/cover no-repeat;
 }
 .hero::after{
   content:"";position:absolute;inset:0;
@@ -581,6 +581,17 @@ button,a{-webkit-tap-highlight-color:transparent}
 </div>
 
 <script>
+
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+window.addEventListener("beforeunload",()=>window.scrollTo(0,0));
+window.addEventListener("pageshow",()=>{
+  setTimeout(()=>window.scrollTo({top:0,left:0,behavior:"auto"}),0);
+});
+window.addEventListener("load",()=>{
+  window.scrollTo({top:0,left:0,behavior:"auto"});
+  setTimeout(()=>window.scrollTo({top:0,left:0,behavior:"auto"}),80);
+});
+
 const heroText="كل الحكايات الحلوة ليها بداية وحكايتي بدات بيكي ❤️";
 let h=0;
 (function typeHero(){
@@ -665,15 +676,9 @@ function typeLetter(){
 function fadeInMusic(){
   const a=document.getElementById("bgMusic");
   if(!a)return;
-  a.volume=0;
+  a.volume=.55;
   const p=a.play();
   if(p && p.catch)p.catch(()=>{});
-  let v=0;
-  const f=setInterval(()=>{
-    v=Math.min(.42,v+.025);
-    a.volume=v;
-    if(v>=.42)clearInterval(f);
-  },100);
 }
 function toggleMusic(){
   const a=document.getElementById("bgMusic"),b=document.getElementById("musicBtn");
